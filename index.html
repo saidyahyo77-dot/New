@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestSayt — Zamonaviy Veb Loyiha</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind Dark Mode konfiguratsiyasi -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 font-sans antialiased">
+
+    <!-- Navigatsiya paneli (Navbar) -->
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logotip -->
+                <a href="#" class="flex items-center gap-2 text-xl font-bold text-indigo-600 dark:text-indigo-400">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-extrabold">T</span>
+                    <span>TestSayt</span>
+                </a>
+
+                <!-- Desktop Menyu -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#asosiy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Asosiy</a>
+                    <a href="#xizmatlar" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Xizmatlar</a>
+                    <a href="#interaktiv" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Test Paneli</a>
+                    <a href="#aloqa" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Aloqa</a>
+                </nav>
+
+                <!-- Mavzu almashtirgich (Dark/Light Mode) va Mobil menyu tugmasi -->
+                <div class="flex items-center gap-3">
+                    <button id="theme-toggle" aria-label="Mavzuni o'zgartirish" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition text-slate-700 dark:text-slate-200">
+                        <!-- Quyosh ikonkasi (Tungi rejimda ko'rinadi) -->
+                        <svg id="sun-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <!-- Oy ikonkasi (Kunduzgi rejimda ko'rinadi) -->
+                        <svg id="moon-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Mobil menyu tugmasi -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Menyu (Yashirin) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#asosiy" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Asosiy</a>
+            <a href="#xizmatlar" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Xizmatlar</a>
+            <a href="#interaktiv" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Test Paneli</a>
+            <a href="#aloqa" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Aloqa</a>
+        </div>
+    </header>
+
+    <!-- Asosiy qism (Hero Section) -->
+    <section id="asosiy" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-xs font-semibold tracking-wide uppercase mb-4">
+                Test rejimi uchun tayyor shablon
+            </span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                Loyihalaringizni <span class="text-indigo-600 dark:text-indigo-400">tez va sifatli</span> sinovdan o'tkazing
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 mb-10 max-w-2xl mx-auto">
+                Ushbu sahifa server, hosting, dizayn yoki JavaScript funksiyalarini tekshirish uchun maxsus yaratilgan yengil va zamonaviy HTML shablondir.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#interaktiv" class="px-8 py-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg shadow-indigo-600/20 transition">
+                    Funksiyalarni sinash
+                </a>
+                <a href="#xizmatlar" class="px-8 py-4 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 font-semibold transition">
+                    Batafsil ma'lumot
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Xizmatlar / Imkoniyatlar bo'limi (3 ta karta) -->
+    <section id="xizmatlar" class="py-16 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-800/50 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-3">Asosiy Imkoniyatlar</h2>
+                <p class="text-slate-600 dark:text-slate-400">Sayt ishlashini tekshirish uchun asosiy tarkibiy qismlar</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 1-Karta -->
+                <div class="p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Yuqori Tezlik</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        Hech qanday og'ir kutubxonalarsiz, bir zumda yuklanadigan va minimal resurs talab qiladigan toza kod tuzilmasi.
+                    </p>
+                </div>
+
+                <!-- 2-Karta -->
+                <div class="p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">100% Moslashuvchan</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        Smartfon, planshet va katta monitor ekranlarida birdek chiroyli va qulay ko'rinishga ega zamonaviy dizayn.
+                    </p>
+                </div>
+
+                <!-- 3-Karta -->
+                <div class="p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Interaktiv JS</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        Skriptlar ishlashini tekshirish uchun o'rnatilgan hisoblagich, tungi rejim va forma tekshiruvi mavjud.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interaktiv Test Paneli (Counter) -->
+    <section id="interaktiv" class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto p-8 sm:p-10 rounded-3xl bg-indigo-600 text-white text-center shadow-xl">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-2">JavaScript Interaktivlik Testi</h2>
+            <p class="text-indigo-100 mb-8 text-sm sm:text-base">Tugmalarni bosish orqali hodisalar (events) ishlashini tekshiring</p>
+            
+            <div class="inline-flex items-center justify-center bg-white/10 backdrop-blur-sm rounded-2xl p-6 mb-6">
+                <span id="counter-value" class="text-5xl sm:text-6xl font-extrabold tracking-tight">0</span>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4">
+                <button id="btn-decrease" class="px-6 py-3 rounded-xl bg-white/20 hover:bg-white/30 font-semibold transition active:scale-95">
+                    - Kamaytirish
+                </button>
+                <button id="btn-reset" class="px-6 py-3 rounded-xl bg-slate-900/40 hover:bg-slate-900/60 font-semibold transition active:scale-95">
+                    Nolga tushirish
+                </button>
+                <button id="btn-increase" class="px-6 py-3 rounded-xl bg-white text-indigo-600 hover:bg-indigo-50 font-semibold transition shadow-md active:scale-95">
+                    + Oshirish
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aloqa formasi (Contact Form) -->
+    <section id="aloqa" class="py-16 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-xl mx-auto">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold mb-2">Xabar Yuborish Testi</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm">Forma maydonlarini to'ldiring va yuborish tugmasini bosing</p>
+            </div>
+
+            <form id="contact-form" class="space-y-5 bg-slate-50 dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <div>
+                    <label for="name" class="block text-sm font-medium mb-1.5">Ismingiz</label>
+                    <input type="text" id="name" required placeholder="Masalan: Sardor" 
+                        class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-medium mb-1.5">Elektron pochta</label>
+                    <input type="email" id="email" required placeholder="sardor@example.uz" 
+                        class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                </div>
+
+                <div>
+                    <label for="message" class="block text-sm font-medium mb-1.5">Xabar matni</label>
+                    <textarea id="message" rows="3" required placeholder="Test xabarini shu yerga yozing..." 
+                        class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-md transition">
+                    Xabarni yuborish
+                </button>
+
+                <!-- Yuborilgandan keyingi xabar (Feedback box) -->
+                <div id="form-feedback" class="hidden p-4 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 text-sm font-medium text-center">
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Pastki qism (Footer) -->
+    <footer class="py-8 px-4 border-t border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500 dark:text-slate-400">
+        <p>&copy; <span id="year"></span> TestSayt. Barcha huquqlar himoyalangan. Test maqsadida yaratilgan.</p>
+    </footer>
+
+    <!-- Barcha JavaScript mantiqi -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Joriy yilni avtomatik o'rnatish
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // 2. Tungi / Kunduzgi rejim (Dark Mode) boshqaruvi
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const sunIcon = document.getElementById('sun-icon');
+            const moonIcon = document.getElementById('moon-icon');
+            const htmlEl = document.documentElement;
+
+            themeToggleBtn.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                const isDark = htmlEl.classList.contains('dark');
+                sunIcon.classList.toggle('hidden', !isDark);
+                moonIcon.classList.toggle('hidden', isDark);
+            });
+
+            // 3. Mobil menyu boshqaruvi
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Mobil menyudagi havola bosilganda menyuni yopish
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 4. Interaktiv hisoblagich (Counter) mantiqi
+            let count = 0;
+            const counterDisplay = document.getElementById('counter-value');
+            
+            document.getElementById('btn-increase').addEventListener('click', () => {
+                count++;
+                counterDisplay.textContent = count;
+            });
+
+            document.getElementById('btn-decrease').addEventListener('click', () => {
+                count--;
+                counterDisplay.textContent = count;
+            });
+
+            document.getElementById('btn-reset').addEventListener('click', () => {
+                count = 0;
+                counterDisplay.textContent = count;
+            });
+
+            // 5. Aloqa formasi yuborilishini simulyatsiya qilish
+            const contactForm = document.getElementById('contact-form');
+            const feedbackBox = document.getElementById('form-feedback');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault(); // Sahifa yangilanib ketishining oldini olish
+                const name = document.getElementById('name').value.trim();
+                
+                feedbackBox.textContent = `Rahmat, ${name}! Sizning test xabaringiz muvaffaqiyatli qabul qilindi.`;
+                feedbackBox.classList.remove('hidden');
+                
+                contactForm.reset();
+
+                // 5 soniyadan so'ng xabarni yashirish
+                setTimeout(() => {
+                    feedbackBox.classList.add('hidden');
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
